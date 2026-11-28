@@ -1,0 +1,142 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\title{Zk Mathematics - Week 01}
+\author{Wuheon Baik}
+\date{11/28/2026}
+
+\begin{document}
+
+\maketitle
+
+\subsection{Division}
+
+Ex) \[
+  17 = 5 * 3 + 2
+\]
+
+Here, 5 is divisor and 2 is remainder.
+
+\[
+  Remainder \geq 0, Divisor > Remainder
+\]
+
+Thm 1) Division Algorithm
+
+\(\forall a \in \mathbb{Z}, b \in \mathbb{Z}^{+}\), there exist unqiue q and r satisfying \(a = b * q + r\) for \(q, r \in \mathbb{Z}\) and \(0 \leq r < b\).
+
+\subsection{Congruence}
+
+Ex) For 17, 12, 7,
+\[
+  \begin{aligned}
+    17 &= 5 \cdot 3 + 2 \\
+    12 &= 5 \cdot 2 + 2 \\
+    7 &= 5 \cdot 1 +2
+  \end{aligned}
+\]
+
+Then, 
+
+\[
+  \begin{aligned}
+    17 \equiv 12 \pmod{5}\\
+    12 \equiv 7 \pmod{5}\\
+    7 \equiv 17 \pmod{5}
+  \end{aligned}
+\]
+
+
+\noindent Def)
+For \(a, b \in \mathbb{Z}\) and \(n \in \mathbb{Z}^{+}\),
+\[
+  a \equiv b \pmod{n} \Leftrightarrow n \mid (a - b)
+\]
+
+\subsection{Properties of Congruence}
+
+For \(a, b \in \mathbb{Z}\) and \(n \in \mathbb{Z}^{+}\),
+
+1.Reflexivity
+
+\[
+  a \equiv a \pmod{n}
+\]
+
+pf) \[
+  \begin{aligned}
+    a - a = 0\\
+    0 = n \cdot 0\\
+    \Rightarrow n \mid (a - a)\\
+    \\
+    \therefore a \equiv a \pmod{n}
+  \end{aligned}
+\]
+
+2. symmetry
+
+\[
+  a \equiv b \pmod{n} \Leftrightarrow b \equiv a \pmod{n}
+\]
+
+pf)
+\\
+Suppose \(a \equiv b \pmod{n}\)
+
+Then \(n \mid (a - b)\)
+
+\(\Rightarrow n \cdot k = a - b (k \in \mathbb{Z})\)
+
+Then, \(n \cdot (-k) = b - a\)
+
+\(\Rightarrow n \mid (b - a)\)
+
+\(\therefore b \equiv a \pmod{n}\)
+
+3. Transivity
+
+If \(a \equiv b \pmod{n} and b \equiv c \pmod{n}\), then \(a \equiv c \pmod{n}\)
+
+pf) \[
+  \begin{aligned}
+    a \equiv b \pmod{n}\\
+    \Rightarrow n \mid (a - b)\\
+    n \cdot k_1 = a - b (k_1 \in \mathbb{Z})\\
+    \\
+    b \equiv c \pmod{n}\\
+    \Rightarrow n \mid (b - c)\\
+    n \cdot k_2 = b - c (k_2 \in \mathbb{Z})\\
+  \end{aligned}
+\]
+
+Then \(n \cdot k_1 + n \cdot k_2 = (a - b) + (b - c)\)
+
+\[
+  \Rightarrow n(k_1 + k_2) = a - c
+\]
+
+
+Since \(k_1 + k_2 \in \mathbb{Z}\), \(n \mid (a - c)\)
+
+\[
+  \therefore a \equiv c \pmod{n}
+\]
+
+\subsection{Thm}
+
+Let \(a \equiv b \pmod{n}\) and \(c \equiv d \pmod{n}\)
+
+Then \(a + c \equiv b + d \pmod{n}\)
+
+pf) \(nk_1 = a - b\) and \(nk_2 = c - d\) for \(k_1, k_2 \in \mathbb{Z}\)
+\[
+  \begin{aligned}
+    \Leftrightarrow nk_1 + nk_2 = (a + c) - (b + d)\\
+    \Leftrightarrow n(k_1 + k_2) = (a + c) - (b + d)\\
+    \Leftrightarrow n \mid (a + c) - (b + d)\\
+    \Leftrightarrow (a + c) \equiv (b + d) \pmod{n}
+  \end{aligned}
+\]
+ 
+\end{document}
