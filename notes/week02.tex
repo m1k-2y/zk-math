@@ -1,0 +1,90 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{kotex}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=25mm]{geometry}
+\usepackage{enumitem}
+\setlist{nosep}
+\newtheorem{theorem}{정리}
+\newtheorem{proposition}{명제}
+\theoremstyle{definition}
+\newtheorem{definition}{정의}
+\title{ZK Mathematics --- Week 2\\\large 최대공약수와 유클리드 알고리즘}
+\author{Personal Study Notes}
+\date{}
+\begin{document}
+\maketitle
+
+\section{최대공약수 (Greatest Common Divisor)}
+\begin{definition}
+정수 $a,b$가 동시에 $0$이 아닐 때, $a,b$의 양의 공약수 중 가장 큰 수를
+$\gcd(a,b)$라고 한다.
+\end{definition}
+예를 들어 $\gcd(12,24)=12$이고 $\gcd(0,7)=7$이다.
+모든 정수가 $0$을 나누므로, $0$과 $7$의 공약수는 $7$의 약수들이다.
+이 노트에서는 $\gcd(0,0)$을 정의하지 않는다.
+
+\begin{definition}
+$\gcd(a,b)=1$이면 $a,b$는 서로소(coprime)라고 한다.
+\end{definition}
+
+\section{공약수의 기본 성질}
+\begin{proposition}
+정수 $a,b$에 대해 다음이 성립한다.
+\begin{enumerate}
+ \item $\gcd(a,b)=\gcd(|a|,|b|)=\gcd(b,a)$.
+ \item $\gcd(a,0)=|a|$ ($a\ne0$).
+ \item $\gcd(a,b)=\gcd(a,b+ka)$ ($k\in\mathbb Z$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+부호나 순서를 바꾸어도 양의 공약수의 집합은 변하지 않는다.
+또한 $d\mid a$라면
+\[
+ d\mid b\quad\Longleftrightarrow\quad d\mid(b+ka)
+\]
+이므로 $a,b$와 $a,b+ka$의 공약수 집합은 같다.
+\end{proof}
+
+\section{유클리드 알고리즘 (Euclidean Algorithm)}
+\begin{theorem}
+$a=bq+r$이면
+\[
+ \gcd(a,b)=\gcd(b,r).
+\]
+\end{theorem}
+\begin{proof}
+$d\mid a$이고 $d\mid b$이면 $d\mid(a-bq)=r$이다.
+반대로 $d\mid b$이고 $d\mid r$이면 $d\mid(bq+r)=a$이다.
+따라서 두 쌍의 공약수 집합이 같아 최대공약수도 같다.
+\end{proof}
+
+나눗셈 알고리즘을 반복하면 나머지는 점점 작아져 결국 $0$이 된다.
+마지막으로 $0$이 아닌 나머지가 최대공약수이다.
+
+\subsection*{예제}
+\begin{align*}
+ 252 &=105\cdot2+42,\\
+ 105 &=42\cdot2+21,\\
+ 42  &=21\cdot2+0.
+\end{align*}
+따라서 $\gcd(252,105)=21$이다.
+
+\section{합동식과의 연결}
+Week 1의 약분 조건을 다시 보면
+\[
+ ac\equiv bc\pmod n,\qquad \gcd(c,n)=1
+ \quad\Longrightarrow\quad a\equiv b\pmod n.
+\]
+이는 $n\mid c(a-b)$이고 $c$와 $n$이 서로소이면
+$n\mid(a-b)$라는 성질을 이용한다.
+이 성질의 엄밀한 증명은 이후 정수론에서 배우는 베주 항등식과 연결된다.
+
+\section{Rust 구현 기록}
+\begin{itemize}
+ \item \texttt{gcd(a, b)}: 유클리드 알고리즘을 반복하여 최대공약수 계산.
+ \item 입력의 부호와 관계없이 결과는 음수가 아니도록 처리.
+ \item 두 입력이 모두 $0$이면 오류로 처리.
+ \item 기본 예제, 음수, 한쪽 입력이 $0$인 경우를 테스트.
+\end{itemize}
+
+\end{document}
