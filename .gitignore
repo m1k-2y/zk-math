@@ -2,3 +2,13 @@
 Cargo.lock.backup
 Cargo.lock.v4
 *~
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+
+# PDFs accidentally generated in the repository root
+/*.pdf
