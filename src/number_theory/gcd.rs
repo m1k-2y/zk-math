@@ -1,4 +1,4 @@
-use crate::week1::modular::normalize;
+use crate::number_theory::modular::normalize;
 
 pub fn gcd(a: i64, b: i64) -> i64 {
 
