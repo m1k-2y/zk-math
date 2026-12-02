@@ -1,0 +1,2 @@
+# Keep LaTeX study notes in the repository without counting them as code.
+notes/*.tex linguist-detectable=false
